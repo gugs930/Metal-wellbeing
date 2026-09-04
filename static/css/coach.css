@@ -1,0 +1,333 @@
+/* Bottom Navigation */
+/* ===========================
+   BODY
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:linear-gradient(135deg,#d8f3ff,#f5f9ff,#ffe8f2,#ffd6e8);
+
+    background-size:300% 300%;
+
+    animation:bgAnimation 10s ease infinite;
+
+    padding:40px;
+
+}
+
+/* Animated Background */
+
+@keyframes bgAnimation{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+/* Blur Circles */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:350px;
+    height:350px;
+
+    background:#b8e7ff;
+
+    border-radius:50%;
+
+    top:-120px;
+    left:-120px;
+
+    filter:blur(100px);
+
+    z-index:-1;
+
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:350px;
+    height:350px;
+
+    background:#ffd6e8;
+
+    border-radius:50%;
+
+    bottom:-120px;
+    right:-120px;
+
+    filter:blur(100px);
+
+    z-index:-1;
+
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+
+    width:95%;
+    max-width:1200px;
+
+    margin:auto;
+
+    padding-bottom:120px;
+
+}
+
+/* ===========================
+   GLASS HEADER
+=========================== */
+
+.header{
+
+    background:rgba(255,255,255,.25);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.3);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+}
+
+.header h1{
+
+    font-size:38px;
+
+    color:#2c3e50;
+
+    margin-bottom:10px;
+
+}
+
+.header p{
+
+    font-size:18px;
+
+    color:#555;
+
+}
+
+/* ===========================
+   CHAT BOX
+=========================== */
+
+.chat-box{
+
+    background:rgba(255,255,255,.25);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.3);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    height:450px;
+
+    overflow-y:auto;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+}
+
+/* Messages */
+
+.message{
+
+    max-width:75%;
+
+    padding:15px 18px;
+
+    margin:15px 0;
+
+    border-radius:18px;
+
+    line-height:1.6;
+
+    font-size:16px;
+
+}
+
+.bot{
+
+    background:#ffffff;
+
+    color:#333;
+
+}
+
+.user{
+
+    background:#6c63ff;
+
+    color:white;
+
+    margin-left:auto;
+
+}
+
+/* ===========================
+   INPUT BOX
+=========================== */
+
+.input-box{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:20px;
+
+}
+
+.input-box input{
+
+    flex:1;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:30px;
+
+    padding:18px;
+
+    font-size:17px;
+
+    background:rgba(255,255,255,.55);
+
+    backdrop-filter:blur(10px);
+
+}
+
+.input-box button{
+
+    width:65px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#6c63ff;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.input-box button:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+   .navbar{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:90%;
+    max-width:1700px;
+
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border-radius:20px;
+    padding:15px 0;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+
+}
+
+.navbar a{
+
+    text-decoration:none;
+    width:100%;
+
+    color:#444;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    transition:.3s;
+
+    font-size:14px;
+
+}
+
+.navbar i{
+   
+    font-size:22px;
+
+    margin-bottom:5px;
+
+}
+
+.navbar a:hover{
+
+    color:#0077ff;
+
+    transform:translateY(-3px);
+
+}

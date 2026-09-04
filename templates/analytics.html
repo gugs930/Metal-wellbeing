@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mood Analytics</title>
+
+    <link rel="stylesheet"
+          href="static/css/analytics.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+   
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <a href="/" class="back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+        </a>
+
+        <h1>Mood Analytics</h1>
+
+    </div>
+
+
+
+    <!-- Form Card -->
+
+    <div class="glass card">
+
+        <h2>Daily Wellness Assessment</h2>
+
+        <form id="wellnessForm">
+
+            <!-- Mood -->
+
+            <label>😊 How is your mood today?</label>
+
+            <select id="mood">
+
+                <option value="">Select Mood</option>
+
+                <option value="Happy">Happy</option>
+
+                <option value="Good">Good</option>
+
+                <option value="Calm">Calm</option>
+
+                <option value="Stressed">Stressed</option>
+
+                <option value="Sad">Sad</option>
+
+            </select>
+
+
+
+            <!-- Sleep -->
+
+            <label>😴 Hours Slept</label>
+
+            <input type="number"
+                   id="sleep"
+                   min="0"
+                   max="24"
+                   placeholder="Example : 8">
+
+
+
+            <!-- Water -->
+
+            <label>💧 Water Intake (Glasses)</label>
+
+            <input type="number"
+                   id="water"
+                   min="0"
+                   max="20"
+                   placeholder="Example : 8">
+
+
+
+            <!-- Exercise -->
+
+            <label>🏃 Did you Exercise Today?</label>
+
+            <select id="exercise">
+
+                <option value="">Select</option>
+
+                <option value="Yes">Yes</option>
+
+                <option value="No">No</option>
+
+            </select>
+
+
+
+            <!-- Diet -->
+
+            <label>🍎 Healthy Diet</label>
+
+            <select id="diet">
+
+                <option value="">Select</option>
+
+                <option value="Good">Good</option>
+
+                <option value="Average">Average</option>
+
+                <option value="Poor">Poor</option>
+
+            </select>
+
+
+
+            <!-- Stress -->
+
+            <label>
+
+                😌 Stress Level
+
+                <span id="stressValue">5</span>
+
+            </label>
+
+            <input type="range"
+
+                   id="stress"
+
+                   min="1"
+
+                   max="10"
+
+                   value="5">
+
+
+
+            <!-- Energy -->
+
+            <label>⚡ Energy Level</label>
+
+            <select id="energy">
+
+                <option value="">Select</option>
+
+                <option value="High">High</option>
+
+                <option value="Medium">Medium</option>
+
+                <option value="Low">Low</option>
+
+            </select>
+            <div class="result">
+    <h2>Wellness Score</h2>
+    <h1 id="score">0%</h1>
+</div>
+
+
+
+            <button type="button"
+
+                    id="calculateBtn">
+
+                Calculate Wellness Score
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+
+
+
+
+<script src="static/js/analytics.js"></script>
+
+</body>
+
+</html>

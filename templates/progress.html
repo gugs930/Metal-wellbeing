@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Progress | Mental Well-being</title>
+
+    <!-- Progress CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/progress.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- =================================
+         HEADER
+    ================================== -->
+
+    <div class="header">
+
+        <div>
+
+            <h1>
+                <i class="fa-solid fa-chart-line"></i>
+                My Progress
+            </h1>
+
+            <p>
+                Understand your emotional well-being over time.
+            </p>
+
+        </div>
+
+
+        <a href="/" class="back-btn">
+
+            <i class="fa-solid fa-house"></i>
+
+            Home
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =================================
+         STATISTICS
+    ================================== -->
+
+    <div class="overview-grid">
+
+
+        <!-- Total Journal Entries -->
+
+        <div class="glass stat-card">
+
+            <div class="stat-icon blue">
+
+                <i class="fa-solid fa-book"></i>
+
+            </div>
+
+            <div>
+
+                <p>Total Entries</p>
+
+                <h2 id="total-entries">0</h2>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Latest Mood -->
+
+        <div class="glass stat-card">
+
+            <div class="stat-icon pink">
+
+                <i class="fa-solid fa-heart"></i>
+
+            </div>
+
+            <div>
+
+                <p>Latest Mood</p>
+
+                <h2 id="latest-mood">--</h2>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Positive Days -->
+
+        <div class="glass stat-card">
+
+            <div class="stat-icon yellow">
+
+                <i class="fa-solid fa-face-smile"></i>
+
+            </div>
+
+            <div>
+
+                <p>Positive Days</p>
+
+                <h2 id="positive-days">0</h2>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Stress Days -->
+
+        <div class="glass stat-card">
+
+            <div class="stat-icon purple">
+
+                <i class="fa-solid fa-cloud"></i>
+
+            </div>
+
+            <div>
+
+                <p>Stress Days</p>
+
+                <h2 id="stress-days">0</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         MOOD TREND CHART
+    ================================== -->
+
+    <div class="glass card">
+
+        <div class="card-title">
+
+            <div>
+
+                <h2>
+
+                    <i class="fa-solid fa-chart-area"></i>
+
+                    Mood Trend
+
+                </h2>
+
+                <p>
+
+                    Your recent emotional pattern.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="chart-container">
+
+            <canvas id="moodChart"></canvas>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         MOOD DISTRIBUTION + INSIGHT
+    ================================== -->
+
+    <div class="two-column">
+
+
+        <!-- Mood Distribution -->
+
+        <div class="glass card">
+
+            <h2>
+
+                <i class="fa-solid fa-chart-bar"></i>
+
+                Mood Distribution
+
+            </h2>
+
+            <p class="description">
+
+                See how often you experienced each mood.
+
+            </p>
+
+
+            <!-- Happy -->
+
+            <div class="bar-item">
+
+                <div class="bar-label">
+
+                    <span>😊 Happy</span>
+
+                    <span id="happy-count">0</span>
+
+                </div>
+
+                <div class="bar">
+
+                    <div id="happy-bar"
+                         class="bar-fill happy">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Calm -->
+
+            <div class="bar-item">
+
+                <div class="bar-label">
+
+                    <span>😌 Calm</span>
+
+                    <span id="calm-count">0</span>
+
+                </div>
+
+                <div class="bar">
+
+                    <div id="calm-bar"
+                         class="bar-fill calm">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Neutral -->
+
+            <div class="bar-item">
+
+                <div class="bar-label">
+
+                    <span>😐 Neutral</span>
+
+                    <span id="neutral-count">0</span>
+
+                </div>
+
+                <div class="bar">
+
+                    <div id="neutral-bar"
+                         class="bar-fill neutral">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Sad -->
+
+            <div class="bar-item">
+
+                <div class="bar-label">
+
+                    <span>😔 Sad</span>
+
+                    <span id="sad-count">0</span>
+
+                </div>
+
+                <div class="bar">
+
+                    <div id="sad-bar"
+                         class="bar-fill sad">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Stressed -->
+
+            <div class="bar-item">
+
+                <div class="bar-label">
+
+                    <span>😫 Stressed</span>
+
+                    <span id="stressed-count">0</span>
+
+                </div>
+
+                <div class="bar">
+
+                    <div id="stressed-bar"
+                         class="bar-fill stressed">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Wellness Insight -->
+
+        <div class="glass card insight-card">
+
+            <h2>
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                Wellness Insight
+
+            </h2>
+
+
+            <div class="insight-icon">
+
+                <i class="fa-solid fa-brain"></i>
+
+            </div>
+
+
+            <h3 id="insight-title">
+
+                Start Your Journey
+
+            </h3>
+
+
+            <p id="insight-text">
+
+                Add journal entries to receive
+                personalized wellness insights.
+
+            </p>
+
+
+            <a href="/journal"
+               class="journal-btn">
+
+                <i class="fa-solid fa-pen"></i>
+
+                Write Journal Entry
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         MINDFULNESS SPINNING WHEEL
+    ================================== -->
+
+    <div class="glass wheel-card">
+
+        <h2>
+
+            <i class="fa-solid fa-dharmachakra"></i>
+
+            Mindfulness Wheel
+
+        </h2>
+
+
+        <p>
+
+            Spin the wheel and discover
+            a small activity for your well-being.
+
+        </p>
+
+
+        <div class="wheel-wrapper">
+
+            <!-- Pointer -->
+
+            <div class="wheel-pointer">
+
+                ▼
+
+            </div>
+
+
+            <!-- Wheel -->
+
+            <canvas id="wheelCanvas"
+                    width="350"
+                    height="350">
+
+            </canvas>
+
+        </div>
+
+
+        <!-- Spin Button -->
+
+        <button id="spinButton"
+                class="spin-button">
+
+            <i class="fa-solid fa-rotate"></i>
+
+            SPIN
+
+        </button>
+
+
+        <!-- Result -->
+
+        <div id="wheelResult"
+             class="wheel-result">
+
+            Spin the wheel to get
+            a wellness activity 🌱
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         RECENT MOOD HISTORY
+    ================================== -->
+
+    <div class="glass card">
+
+        <div class="card-title">
+
+            <div>
+
+                <h2>
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    Recent Mood History
+
+                </h2>
+
+                <p>
+
+                    Your latest emotional check-ins.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div id="history-container">
+
+            <div class="empty-history">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <p>
+
+                    No mood history available.
+
+                </p>
+
+                <small>
+
+                    Start journaling to see your progress.
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =================================
+     BOTTOM NAVIGATION
+================================== -->
+
+<nav class="navbar">
+
+
+    <a href="/">
+
+        <i class="fa-solid fa-house"></i>
+
+        <span>Home</span>
+
+    </a>
+
+
+    <a href="/coach">
+
+        <i class="fa-solid fa-heart"></i>
+
+        <span>Coach</span>
+
+    </a>
+
+
+    <a href="/journal">
+
+        <i class="fa-solid fa-book"></i>
+
+        <span>Journal</span>
+
+    </a>
+
+
+    <a href="/progress">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        <span>Progress</span>
+
+    </a>
+
+
+</nav>
+
+
+
+<!-- =================================
+     CHART.JS
+================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<!-- =================================
+     PROGRESS JAVASCRIPT
+================================== -->
+
+<script src="static/js/progress.js"></script>
+
+
+</body>
+
+</html>

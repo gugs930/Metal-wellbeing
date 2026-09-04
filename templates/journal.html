@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Journal | Mental Well-being</title>
+
+    <link rel="stylesheet" href="static/css/journal.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1><i class="fa-solid fa-book-open"></i> My Journal</h1>
+            <p>A safe space to express your thoughts and feelings.</p>
+        </div>
+
+        <a href="/" class="back-btn">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+    </div>
+
+
+    <!-- Today's Date -->
+    <div class="date-card glass">
+        <i class="fa-regular fa-calendar"></i>
+        <div>
+            <span>Today's Date</span>
+            <h3 id="today-date">Loading...</h3>
+        </div>
+    </div>
+
+
+    <!-- Mood Selection -->
+    <div class="glass section-card">
+
+        <h2>How are you feeling today?</h2>
+
+        <p class="section-description">
+            Choose the mood that best describes how you feel.
+        </p>
+
+        <div class="mood-container">
+
+            <button class="mood" data-mood="Happy">
+                <span>😊</span>
+                <small>Happy</small>
+            </button>
+
+            <button class="mood" data-mood="Calm">
+                <span>😌</span>
+                <small>Calm</small>
+            </button>
+
+            <button class="mood" data-mood="Neutral">
+                <span>😐</span>
+                <small>Neutral</small>
+            </button>
+
+            <button class="mood" data-mood="Sad">
+                <span>😔</span>
+                <small>Sad</small>
+            </button>
+
+            <button class="mood" data-mood="Stressed">
+                <span>😫</span>
+                <small>Stressed</small>
+            </button>
+
+        </div>
+
+        <p id="selected-mood" class="selected-mood">
+            No mood selected
+        </p>
+
+    </div>
+
+
+    <!-- Journal Writing -->
+    <div class="glass section-card">
+
+        <div class="title-row">
+            <div>
+                <h2>Today's Thoughts</h2>
+                <p class="section-description">
+                    Write freely. Your thoughts matter.
+                </p>
+            </div>
+
+            <i class="fa-solid fa-pen"></i>
+        </div>
+
+        <textarea
+            id="journal-text"
+            maxlength="1000"
+            placeholder="Write about your day, your feelings, something that made you happy, or anything on your mind..."
+        ></textarea>
+
+        <div class="text-info">
+            <span id="char-count">0 / 1000</span>
+        </div>
+
+    </div>
+
+
+    <!-- Journal Prompts -->
+    <div class="glass section-card">
+
+        <h2>
+            <i class="fa-solid fa-lightbulb"></i>
+            Need Inspiration?
+        </h2>
+
+        <p class="section-description">
+            Choose a prompt to help you start writing.
+        </p>
+
+        <div class="prompts">
+
+            <button class="prompt">
+                What made you smile today?
+            </button>
+
+            <button class="prompt">
+                What was the biggest challenge you faced today?
+            </button>
+
+            <button class="prompt">
+                What are three things you are grateful for?
+            </button>
+
+            <button class="prompt">
+                What would you like to improve tomorrow?
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Save Button -->
+    <div class="save-section">
+
+        <button id="save-entry" class="save-btn">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Save Journal Entry
+        </button>
+
+        <button id="clear-entry" class="clear-btn">
+            <i class="fa-solid fa-rotate-left"></i>
+            Clear
+        </button>
+
+    </div>
+
+
+    <!-- Success Message -->
+    <div id="success-message" class="success-message">
+        <i class="fa-solid fa-circle-check"></i>
+        Journal entry saved successfully!
+    </div>
+
+
+    <!-- Previous Entries -->
+    <div class="glass section-card">
+
+        <div class="title-row">
+
+            <div>
+                <h2>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Previous Entries
+                </h2>
+
+                <p class="section-description">
+                    Look back at your thoughts and emotions.
+                </p>
+            </div>
+
+        </div>
+
+        <div id="entries-container">
+
+            <div class="empty-state">
+                <i class="fa-solid fa-book"></i>
+                <p>No journal entries yet.</p>
+                <small>Your saved entries will appear here.</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Bottom Navigation -->
+
+<nav class="navbar">
+
+    <a href="/">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="/coach">
+        <i class="fa-solid fa-heart"></i>
+        <span>Coach</span>
+    </a>
+
+    <a href="/journal">
+        <i class="fa-solid fa-book"></i>
+        <span>Journal</span>
+    </a>
+
+    <a href="/progress">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Progress</span>
+    </a>
+
+</nav>
+
+
+<script src="static/js/journal.js"></script>
+
+</body>
+</html>

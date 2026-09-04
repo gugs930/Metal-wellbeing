@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Wellness Coach</title>
+
+    <link rel="stylesheet"
+          href="static/css/coach.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🤖 AI Wellness Coach</h1>
+        <p>Your personal mental wellness companion.</p>
+    </div>
+
+    <div id="chat-box" class="chat-box">
+
+        <div class="message bot">
+            👋 Hello! I'm your AI Wellness Coach.
+            <br><br>
+            Tell me how you're feeling today.
+        </div>
+
+    </div>
+
+    <div class="input-box">
+
+        <input
+            type="text"
+            id="user-input"
+            placeholder="Type your thoughts..."
+        >
+
+        <button onclick="sendMessage()">
+            <i class="fa-solid fa-paper-plane"></i>
+        </button>
+
+    </div>
+    <nav class="navbar">
+
+    <a href="/">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="/coach">
+        <i class="fa-solid fa-heart"></i>
+        <span>Coach</span>
+    </a>
+
+    <a href="/journal">
+        <i class="fa-solid fa-book"></i>
+        <span>Journal</span>
+    </a>
+
+    <a href="/progress">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Progress</span>
+    </a>
+
+
+</div>
+
+<script src="static/js/coach.js"></script>
+
+</body>
+</html>
